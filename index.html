@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookies Maroc — Cookies artisanaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#f6c9d9;
+    --pink-deep:#e79bbe;
+    --gold:#d9ac4f;
+    --gold-light:#f3dd9c;
+    --purple:#7c5ea8;
+    --purple-deep:#3c2354;
+    --cream:#fff8f2;
+    --text-dark:#3a2440;
+    --shadow-soft: 0 20px 40px rgba(60,35,84,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Quicksand',sans-serif;
+    color:var(--text-dark);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(255,248,242,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(124,94,168,0.12);
+    transition:transform .4s ease;
+  }
+  .logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--purple-deep);letter-spacing:0.5px;}
+  .logo span{color:var(--gold);}
+  nav.links{display:flex;gap:34px;font-size:0.95rem;font-weight:600;}
+  nav.links a{position:relative;padding-bottom:4px;color:var(--text-dark);opacity:0.8;transition:opacity .3s;}
+  nav.links a:hover{opacity:1;}
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);
+    transition:width .3s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .cart-btn{
+    position:relative;display:flex;align-items:center;gap:8px;
+    background:var(--purple-deep);color:var(--cream);
+    padding:10px 18px;border-radius:30px;font-weight:600;font-size:0.9rem;
+    box-shadow:var(--shadow-soft);
+    transition:transform .25s ease;
+  }
+  .cart-btn:hover{transform:translateY(-2px);}
+  .cart-count{
+    position:absolute;top:-8px;right:-8px;
+    background:var(--gold);color:var(--purple-deep);
+    font-size:0.72rem;font-weight:700;
+    width:22px;height:22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .burger{display:none;font-size:1.6rem;background:none;color:var(--purple-deep);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:140px 6vw 80px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(217,172,79,0.35), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(124,94,168,0.30), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(231,155,190,0.35), transparent 50%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .blob{
+    position:absolute;border-radius:50%;filter:blur(2px);opacity:0.55;
+    animation:drift 18s ease-in-out infinite;
+  }
+  .blob.b1{width:260px;height:260px;background:var(--pink);top:8%;left:6%;animation-duration:20s;}
+  .blob.b2{width:180px;height:180px;background:var(--gold-light);top:65%;left:82%;animation-duration:16s;}
+  .blob.b3{width:140px;height:140px;background:var(--purple);opacity:0.28;top:75%;left:10%;animation-duration:22s;}
+  @keyframes drift{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(20px,-30px) scale(1.08);}
+  }
+  .hero-inner{position:relative;z-index:2;max-width:780px;}
+  .eyebrow{
+    font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;
+    color:var(--purple);font-weight:700;margin-bottom:18px;opacity:0;
+  }
+  .hero h1{
+    font-size:clamp(3rem,8vw,5.6rem);line-height:1.02;color:var(--purple-deep);
+    opacity:0;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p.tagline{
+    margin:26px auto 40px;max-width:520px;font-size:1.15rem;color:var(--text-dark);opacity:0;
+  }
+  .cta-primary{
+    display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:var(--purple-deep);padding:16px 38px;border-radius:40px;font-weight:700;
+    font-size:1.05rem;box-shadow:0 15px 30px rgba(217,172,79,0.4);
+    transition:transform .3s ease, box-shadow .3s ease;opacity:0;
+  }
+  .cta-primary:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 20px 36px rgba(217,172,79,0.55);}
+
+  .fade-in{animation:fadeUp 1s ease forwards;}
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(28px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  .cookie-cluster{
+    position:relative;margin-top:60px;display:flex;justify-content:center;gap:-10px;
+    z-index:2;
+  }
+  .cookie-img{
+    width:150px;height:150px;border-radius:50%;object-fit:cover;
+    border:6px solid var(--cream);box-shadow:var(--shadow-soft);
+    margin:0 -18px;transition:transform .4s ease;
+  }
+  .cookie-img:nth-child(2){width:190px;height:190px;transform:translateY(-14px);z-index:2;}
+  .cookie-img:hover{transform:translateY(-10px) rotate(-4deg) scale(1.04);}
+
+  /* scallop divider (signature element) */
+  .scallop{
+    width:100%;height:44px;display:block;
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:100px 6vw;position:relative;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 60px;}
+  .section-head .eyebrow{color:var(--purple);}
+  .section-head h2{font-size:clamp(2.2rem,4.5vw,3.2rem);color:var(--purple-deep);}
+  .section-head p{margin-top:16px;font-size:1.05rem;opacity:0.85;}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- PRODUCTS ---------- */
+  #products{background:linear-gradient(180deg,var(--cream),#fdf1f6);}
+  .product-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:34px;max-width:1180px;margin:0 auto;
+  }
+  .product-card{
+    background:#fff;border-radius:26px;overflow:hidden;
+    box-shadow:var(--shadow-soft);
+    transition:transform .4s ease, box-shadow .4s ease;
+    display:flex;flex-direction:column;
+  }
+  .product-card:hover{transform:translateY(-8px);box-shadow:0 28px 50px rgba(60,35,84,0.18);}
+  .product-img-wrap{
+    position:relative;width:100%;padding-top:78%;
+    background:linear-gradient(135deg,var(--pink),var(--gold-light));
+    overflow:hidden;
+  }
+  .product-img-wrap img{
+    position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .product-card:hover .product-img-wrap img{transform:scale(1.08);}
+  .stock-badge{
+    position:absolute;top:14px;right:14px;padding:6px 14px;border-radius:20px;
+    font-size:0.72rem;font-weight:700;letter-spacing:0.3px;
+    backdrop-filter:blur(6px);
+  }
+  .stock-badge.available{background:rgba(124,94,168,0.85);color:#fff;}
+  .stock-badge.out{background:rgba(58,36,64,0.75);color:#f3d9d9;}
+  .product-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1;}
+  .product-body h3{font-size:1.25rem;color:var(--purple-deep);}
+  .product-body p.desc{font-size:0.9rem;opacity:0.75;margin:10px 0 16px;line-height:1.5;flex:1;}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+  .price{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--gold);font-weight:700;}
+  .add-btn{
+    background:var(--purple-deep);color:var(--cream);padding:10px 18px;border-radius:24px;
+    font-weight:700;font-size:0.85rem;transition:background .3s ease, transform .3s ease;
+  }
+  .add-btn:hover{background:var(--purple);transform:translateY(-2px);}
+  .add-btn:disabled{background:#d8cfe0;color:#a495b3;cursor:not-allowed;transform:none;}
+
+  /* ---------- ABOUT ---------- */
+  #about{background:var(--purple-deep);color:var(--cream);}
+  #about .section-head h2{color:var(--gold-light);}
+  #about .section-head p{color:var(--cream);opacity:0.85;}
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+    max-width:1080px;margin:0 auto;
+  }
+  .about-grid img{border-radius:24px;box-shadow:0 25px 50px rgba(0,0,0,0.35);}
+  .about-text p{margin-bottom:18px;line-height:1.8;font-size:1.02rem;opacity:0.92;}
+  .about-text .signature{font-family:'Fraunces',serif;font-style:italic;color:var(--gold-light);font-size:1.15rem;margin-top:10px;}
+
+  /* ---------- CONTACT ---------- */
+  #contact{text-align:center;background:linear-gradient(180deg,#fdf1f6,var(--cream));}
+  .contact-cards{
+    display:flex;justify-content:center;gap:28px;flex-wrap:wrap;max-width:700px;margin:0 auto;
+  }
+  .contact-card{
+    background:#fff;border-radius:22px;padding:34px 30px;box-shadow:var(--shadow-soft);
+    width:240px;transition:transform .3s ease;
+  }
+  .contact-card:hover{transform:translateY(-6px);}
+  .contact-card .icon{font-size:2.2rem;margin-bottom:12px;display:block;}
+  .contact-card h3{font-size:1.05rem;color:var(--purple-deep);margin-bottom:6px;}
+  .contact-card p{font-size:0.9rem;opacity:0.75;}
+
+  footer{
+    text-align:center;padding:34px 6vw;background:var(--purple-deep);color:var(--cream);
+    font-size:0.85rem;opacity:0.8;
+  }
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(58,36,64,0.45);z-index:300;
+    opacity:0;visibility:hidden;transition:opacity .35s ease, visibility .35s ease;
+  }
+  .overlay.active{opacity:1;visibility:visible;}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:400px;max-width:92vw;
+    background:var(--cream);z-index:301;
+    box-shadow:-20px 0 50px rgba(0,0,0,0.25);
+    transform:translateX(100%);transition:transform .45s cubic-bezier(.22,.9,.3,1);
+    display:flex;flex-direction:column;
+  }
+  .drawer.active{transform:translateX(0);}
+  .drawer-head{
+    padding:26px 26px 18px;display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid rgba(124,94,168,0.15);
+  }
+  .drawer-head h3{color:var(--purple-deep);font-size:1.4rem;}
+  .close-btn{font-size:1.5rem;color:var(--purple-deep);}
+  .cart-items{flex:1;overflow-y:auto;padding:18px 26px;}
+  .cart-item{
+    display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(124,94,168,0.1);align-items:center;
+  }
+  .cart-item img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex-shrink:0;}
+  .cart-item-info{flex:1;}
+  .cart-item-info h4{font-size:0.95rem;color:var(--purple-deep);}
+  .cart-item-info .unit-price{font-size:0.8rem;opacity:0.6;}
+  .qty-control{display:flex;align-items:center;gap:8px;margin-top:6px;}
+  .qty-control button{
+    width:24px;height:24px;border-radius:50%;background:var(--pink);color:var(--purple-deep);
+    font-weight:700;display:flex;align-items:center;justify-content:center;font-size:0.9rem;
+  }
+  .qty-control span{font-weight:700;min-width:16px;text-align:center;}
+  .remove-btn{font-size:0.78rem;color:#b04a6b;font-weight:700;margin-left:auto;}
+  .empty-cart{text-align:center;padding:60px 10px;opacity:0.6;}
+  .drawer-foot{padding:22px 26px 28px;border-top:1px solid rgba(124,94,168,0.15);}
+  .total-row{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;color:var(--purple-deep);margin-bottom:16px;}
+  .checkout-btn{
+    width:100%;background:var(--purple-deep);color:var(--cream);padding:15px;border-radius:30px;
+    font-weight:700;font-size:1rem;transition:background .3s ease;
+  }
+  .checkout-btn:hover{background:var(--purple);}
+  .checkout-btn:disabled{background:#d8cfe0;color:#a495b3;cursor:not-allowed;}
+
+  /* ---------- CHECKOUT MODAL ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;transition:opacity .35s ease, visibility .35s ease;padding:20px;
+  }
+  .modal.active{opacity:1;visibility:visible;}
+  .modal-box{
+    background:#fff;border-radius:26px;padding:36px;max-width:460px;width:100%;
+    box-shadow:0 30px 60px rgba(0,0,0,0.3);position:relative;max-height:88vh;overflow-y:auto;
+  }
+  .modal-box h3{color:var(--purple-deep);font-size:1.5rem;margin-bottom:6px;}
+  .modal-box .sub{font-size:0.88rem;opacity:0.65;margin-bottom:24px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:0.85rem;font-weight:700;color:var(--purple-deep);margin-bottom:6px;}
+  .field input, .field textarea{
+    width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid #e6dbee;
+    font-family:inherit;font-size:0.95rem;background:var(--cream);resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{outline:2px solid var(--gold);border-color:var(--gold);}
+  .modal-close{position:absolute;top:20px;right:22px;font-size:1.4rem;color:var(--purple-deep);}
+  .submit-order{
+    width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:var(--purple-deep);padding:15px;border-radius:30px;font-weight:700;font-size:1rem;
+    margin-top:8px;transition:transform .3s ease;
+  }
+  .submit-order:hover{transform:translateY(-2px);}
+  .error-msg{color:#b04a6b;font-size:0.82rem;margin-top:-10px;margin-bottom:14px;display:none;}
+
+  @media (max-width:760px){
+    nav.links{position:fixed;top:78px;left:0;right:0;background:var(--cream);
+      flex-direction:column;padding:24px 6vw;gap:18px;box-shadow:var(--shadow-soft);
+      transform:translateY(-120%);transition:transform .35s ease;}
+    nav.links.open{transform:translateY(0);}
+    .burger{display:block;}
+    .about-grid{grid-template-columns:1fr;}
+    .cookie-img{width:100px;height:100px;}
+    .cookie-img:nth-child(2){width:130px;height:130px;}
+  }
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="logo">Cookies<span>.</span>Maroc</div>
+  <nav class="links" id="navLinks">
+    <a href="#home">Accueil</a>
+    <a href="#products">Nos cookies</a>
+    <a href="#about">Notre histoire</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <button class="cart-btn" id="openCart">
+      🛒 Panier <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="burger" id="burger">☰</button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="hero-inner">
+    <div class="eyebrow fade-in" style="animation-delay:.1s">Fait maison · Maroc</div>
+    <h1 class="fade-in" style="animation-delay:.25s">Des cookies <em>gourmands</em>,<br>faits avec amour</h1>
+    <p class="tagline fade-in" style="animation-delay:.45s">Une recette unique pour chaque cookie — croustillant à l'extérieur, fondant à l'intérieur. Commandez en quelques clics, on s'occupe du reste.</p>
+    <a href="#products" class="cta-primary fade-in" style="animation-delay:.6s">Commander maintenant</a>
+
+    <div class="cookie-cluster">
+      <img class="cookie-img" src="images/cookie-choco.jpg" alt="Cookie chocolat" onerror="this.style.background='linear-gradient(135deg,var(--pink),var(--gold))';this.removeAttribute('src');">
+      <img class="cookie-img" src="images/cookie-hero.jpg" alt="Cookie signature" onerror="this.style.background='linear-gradient(135deg,var(--gold),var(--purple))';this.removeAttribute('src');">
+      <img class="cookie-img" src="images/cookie-mm.jpg" alt="Cookie M&M" onerror="this.style.background='linear-gradient(135deg,var(--purple),var(--pink))';this.removeAttribute('src');">
+    </div>
+  </div>
+</section>
+
+<svg class="scallop" viewBox="0 0 1200 40" preserveAspectRatio="none">
+  <path d="M0,0 h1200 v20 Q1170,40 1140,20 Q1110,0 1080,20 Q1050,40 1020,20 Q990,0 960,20 Q930,40 900,20 Q870,0 840,20 Q810,40 780,20 Q750,0 720,20 Q690,40 660,20 Q630,0 600,20 Q570,40 540,20 Q510,0 480,20 Q450,40 420,20 Q390,0 360,20 Q330,40 300,20 Q270,0 240,20 Q210,40 180,20 Q150,0 120,20 Q90,40 60,20 Q30,0 0,20 Z" fill="#fdf1f6"/>
+</svg>
+
+<!-- ================= PRODUCTS ================= -->
+<section id="products">
+  <div class="section-head reveal">
+    <div class="eyebrow">Notre carte</div>
+    <h2>Nos cookies</h2>
+    <p>Chaque cookie a sa propre recette — choisissez votre saveur préférée et ajoutez-la au panier.</p>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="section-head reveal">
+    <div class="eyebrow">Depuis nos fourneaux</div>
+    <h2>Notre histoire</h2>
+  </div>
+  <div class="about-grid reveal">
+    <img src="images/about-prep.jpg" alt="Préparation des cookies" onerror="this.style.background='linear-gradient(135deg,var(--gold),var(--purple))';this.style.minHeight='320px';this.removeAttribute('src');">
+    <div class="about-text">
+      <p>Cookies Maroc est né d'une passion simple : offrir des cookies aussi bons que ceux préparés à la maison, avec des ingrédients choisis avec soin et beaucoup de patience.</p>
+      <p>Chaque cookie est façonné à la main, cuit en petites quantités pour garantir sa fraîcheur, puis emballé avec attention avant de partir vers vous. Pas de raccourcis, pas de conservateurs — juste du beurre, du chocolat, et un vrai savoir-faire.</p>
+      <p>Ce qui a commencé dans une cuisine familiale est devenu une petite aventure gourmande que nous sommes fiers de partager avec vous, un cookie à la fois.</p>
+      <p class="signature">— L'équipe Cookies Maroc</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="section-head reveal">
+    <div class="eyebrow">Restons en contact</div>
+    <h2>Contactez-nous</h2>
+    <p>Une question, une commande spéciale, ou juste envie de dire bonjour ?</p>
+  </div>
+  <div class="contact-cards reveal">
+    <a class="contact-card" href="https://wa.me/212680642719" target="_blank" rel="noopener">
+      <span class="icon">💬</span>
+      <h3>WhatsApp</h3>
+      <p>+212 680 642 719</p>
+    </a>
+    <a class="contact-card" href="https://instagram.com/cookies.maroc" target="_blank" rel="noopener">
+      <span class="icon">📷</span>
+      <h3>Instagram</h3>
+      <p>@cookies.maroc</p>
+    </a>
+    <a class="contact-card" href="tel:+212680642719">
+      <span class="icon">📞</span>
+      <h3>Téléphone</h3>
+      <p>0680 642 719</p>
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Cookies Maroc — Tous droits réservés. Fait avec 🤎 au Maroc.
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Votre panier</h3>
+    <button class="close-btn" id="closeCart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><span id="cartTotal">0 dh</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Passer la commande</button>
+  </div>
+</div>
+
+<!-- ================= CHECKOUT MODAL ================= -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModal">✕</button>
+    <h3>Vos informations</h3>
+    <p class="sub">Ces informations seront envoyées avec votre commande sur WhatsApp.</p>
+    <form id="orderForm">
+      <div class="field">
+        <label for="custName">Nom complet</label>
+        <input type="text" id="custName" placeholder="Votre nom" required>
+      </div>
+      <div class="field">
+        <label for="custPhone">Numéro de téléphone</label>
+        <input type="tel" id="custPhone" placeholder="06 XX XX XX XX" required>
+      </div>
+      <div class="field">
+        <label for="custAddress">Adresse de livraison</label>
+        <input type="text" id="custAddress" placeholder="Ville, quartier, rue..." required>
+      </div>
+      <div class="field">
+        <label for="custNotes">Remarques (optionnel)</label>
+        <textarea id="custNotes" rows="2" placeholder="Instructions spéciales..."></textarea>
+      </div>
+      <div class="error-msg" id="formError">Merci de remplir tous les champs obligatoires.</div>
+      <button type="submit" class="submit-order">Confirmer la commande sur WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   PRODUITS
+   Pour changer une image : remplacez le "img" ci-dessous
+   par le chemin de votre fichier, ex : "images/chocolat.jpg"
+   Pour changer le statut : "Disponible" ou "Rupture de stock"
+===================================================== */
+const products = [
+  { id:1, name:"Cookies Chocolat", price:15, img:"images/Chocolate Hazelnut Blossom Cookies - Scientifically Sweet.jpg",
+    desc:"Un cookie fondant au cœur de chocolat noir, croustillant à l'extérieur, irrésistible à l'intérieur.",
+    status:"Disponible" },
+  { id:2, name:"Cookies Vanille", price:15, img:"images/Vanilla Sugar Cookies.jpg",
+    desc:"Douceur classique à la vanille, parfaite avec un café ou un thé à la menthe.",
+    status:"Disponible" },
+  { id:3, name:"Cookies Pistache", price:17, img:"images/Cookies pistache caramel - Les desserts de Julien.jpg",
+    desc:"Croquant de pistaches torréfiées, pour les amateurs de saveurs authentiques.",
+    status:"Disponible" },
+  { id:4, name:"Cookies Ferrero", price:20, img:"images/Double Chocolate Chunk Cookies - Easy Vegan Cookie Recipe!.jpg",
+    desc:"Un cookie généreux garni d'éclats de Ferrero Rocher, pour les plus gourmands.",
+    status:"Disponible" },
+  { id:5, name:"Cookies M&M", price:20, img:"images/M&M Cookies.jpg",
+    desc:"Coloré et croquant, parsemé de M&M's pour égayer votre journée.",
+    status:"Rupture de stock" },
+  { id:6, name:"Cookies Mangue", price:18, img:"images/Clélia Chatelain | 🍪 Cookies mangue & passion 🥭 Laaargement influencée par les cookies de Cédric Grolet, j’avais déjà fais la version framboise_ (Un peu… | Instagram.jpg",
+    desc:"Une touche exotique et fruitée, subtilement sucrée à la mangue.",
+    status:"Rupture de stock" },
+];
+
+const WHATSAPP_NUMBER = "212680642719";
+let cart = [];
+
+/* ---------- RENDER PRODUCTS ---------- */
+const grid = document.getElementById('productGrid');
+products.forEach(p => {
+  const available = p.status === "Disponible";
+  const card = document.createElement('div');
+  card.className = 'product-card reveal';
+  card.innerHTML = `
+    <div class="product-img-wrap">
+      <img src="${p.img}" alt="${p.name}" onerror="this.parentElement.style.background='linear-gradient(135deg, var(--pink), var(--purple))'; this.remove();">
+      <span class="stock-badge ${available ? 'available' : 'out'}">
+        <span class="stock">${p.status}</span>
+      </span>
+    </div>
+    <div class="product-body">
+      <h3>${p.name}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="price-row">
+        <span class="price">${p.price} dh</span>
+        <button class="add-btn" data-id="${p.id}" ${available ? '' : 'disabled'}>
+          ${available ? 'Ajouter' : 'Indisponible'}
+        </button>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('.add-btn');
+  if (!btn || btn.disabled) return;
+  const id = Number(btn.dataset.id);
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ ...product, qty:1 });
+  renderCart();
+  openDrawer();
+});
+
+/* ---------- CART DRAWER ---------- */
+const overlay = document.getElementById('overlay');
+const drawer = document.getElementById('drawer');
+const cartItemsEl = document.getElementById('cartItems');
+const cartTotalEl = document.getElementById('cartTotal');
+const cartCountEl = document.getElementById('cartCount');
+const checkoutBtn = document.getElementById('checkoutBtn');
+
+function openDrawer(){ drawer.classList.add('active'); overlay.classList.add('active'); }
+function closeDrawer(){ drawer.classList.remove('active'); overlay.classList.remove('active'); }
+
+document.getElementById('openCart').addEventListener('click', openDrawer);
+document.getElementById('closeCart').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', () => { closeDrawer(); closeModal(); });
+
+function renderCart(){
+  cartCountEl.textContent = cart.reduce((s,i)=>s+i.qty,0);
+  if (cart.length === 0){
+    cartItemsEl.innerHTML = `<div class="empty-cart">Votre panier est vide 🍪<br>Ajoutez vos cookies préférés !</div>`;
+    checkoutBtn.disabled = true;
+  } else {
+    cartItemsEl.innerHTML = cart.map(item => `
+      <div class="cart-item" data-id="${item.id}">
+        <img src="${item.img}" alt="${item.name}" onerror="this.style.background='linear-gradient(135deg,var(--pink),var(--gold))';this.removeAttribute('src');">
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <div class="unit-price">${item.price} dh / unité</div>
+          <div class="qty-control">
+            <button class="qty-minus" data-id="${item.id}">−</button>
+            <span>${item.qty}</span>
+            <button class="qty-plus" data-id="${item.id}">+</button>
+          </div>
+        </div>
+        <button class="remove-btn" data-id="${item.id}">Retirer</button>
+      </div>
+    `).join('');
+    checkoutBtn.disabled = false;
+  }
+  const total = cart.reduce((s,i)=>s + i.qty*i.price, 0);
+  cartTotalEl.textContent = total + " dh";
+}
+
+cartItemsEl.addEventListener('click', e => {
+  const id = Number(e.target.dataset.id);
+  if (!id) return;
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  if (e.target.classList.contains('qty-plus')) item.qty += 1;
+  if (e.target.classList.contains('qty-minus')) item.qty = Math.max(1, item.qty - 1);
+  if (e.target.classList.contains('remove-btn')) cart = cart.filter(i => i.id !== id);
+  renderCart();
+});
+
+renderCart();
+
+/* ---------- CHECKOUT MODAL ---------- */
+const modal = document.getElementById('checkoutModal');
+function openModal(){ modal.classList.add('active'); overlay.classList.add('active'); }
+function closeModal(){ modal.classList.remove('active'); }
+
+checkoutBtn.addEventListener('click', openModal);
+document.getElementById('closeModal').addEventListener('click', () => { closeModal(); overlay.classList.remove('active'); });
+
+document.getElementById('orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  const notes = document.getElementById('custNotes').value.trim();
+  const errorMsg = document.getElementById('formError');
+
+  if (!name || !phone || !address){
+    errorMsg.style.display = 'block';
+    return;
+  }
+  errorMsg.style.display = 'none';
+
+  let message = `🍪 *Nouvelle commande — Cookies Maroc*\n\n`;
+  message += `*Produits commandés :*\n`;
+  cart.forEach(item => {
+    message += `• ${item.name} x${item.qty} — ${item.qty * item.price} dh\n`;
+  });
+  const total = cart.reduce((s,i)=>s + i.qty*i.price, 0);
+  message += `\n*Total : ${total} dh*\n\n`;
+  message += `*Informations client :*\n`;
+  message += `Nom : ${name}\n`;
+  message += `Téléphone : ${phone}\n`;
+  message += `Adresse : ${address}\n`;
+  if (notes) message += `Remarques : ${notes}\n`;
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+  closeModal();
+  closeDrawer();
+});
+
+/* ---------- MOBILE NAV ---------- */
+const navLinks = document.getElementById('navLinks');
+document.getElementById('burger').addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ---------- SCROLL REVEAL (cinematic) ---------- */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+
+/* re-render product cards need .reveal observed after creation */
+document.querySelectorAll('.product-card.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
